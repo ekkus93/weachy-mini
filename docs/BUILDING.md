@@ -2,7 +2,7 @@
 
 ## Pinned toolchain
 
-The authoritative machine-readable versions are in `toolchain.lock.json`. The current pins are Unity 6000.5.2f1, Android Gradle Plugin 9.3.1, Gradle 9.5.0, JDK 17, Android API 37, Build Tools 36.0.0, NDK 28.2.13676358, CMake 3.31.6, .NET SDK channel 8.0, Ruff 0.12.0, ShellCheck 0.10.0, and actionlint 1.7.12.
+The authoritative machine-readable versions are in `toolchain.lock.json`. The current pins are Unity 6000.6.11f1, Android Gradle Plugin 9.3.1, Gradle 9.5.0, JDK 17, Android API 37, Build Tools 36.0.0, NDK 28.2.13676358, CMake 3.31.6, .NET SDK channel 8.0, Ruff 0.12.0, ShellCheck 0.10.0, and actionlint 1.7.12.
 
 Run:
 
@@ -116,7 +116,7 @@ The generated `gradlew`, `gradlew.bat`, and `gradle/wrapper/gradle-wrapper.jar` 
 Set `UNITY_EDITOR` to the exact pinned Unity executable and ensure at least one scene is enabled in Build Settings.
 
 ```bash
-export UNITY_EDITOR=/home/phil/Unity/Hub/Editor/6000.5.2f1/Editor/Unity
+export UNITY_EDITOR=/home/phil/Unity/Hub/Editor/6000.6.11f1/Editor/Unity
 
 ./scripts/build_unity_android.sh device-feasibility
 ./scripts/build_unity_android.sh development

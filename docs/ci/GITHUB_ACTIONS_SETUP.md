@@ -37,7 +37,7 @@ weachy-mini-android-device
 
 Automatic push runs perform Unity edit-mode and play-mode tests and build the ARM64/API-26 physical-device feasibility APK. A manual input can additionally install and launch that APK on the sole connected physical ARM64 phone. Emulator targets are ignored by the physical-device selector.
 
-The workflow is pinned to Unity 6000.5.2f1. It requires the matching Unity Android Build Support module; missing modules or mismatched editor versions fail visibly.
+The workflow is pinned to Unity 6000.6.11f1. It requires the matching Unity Android Build Support module; missing modules or mismatched editor versions fail visibly.
 
 ### `.github/workflows/android-feasibility.yml`
 
@@ -75,7 +75,7 @@ Use the trusted Ubuntu machine controlled by the repository owner. Do not expose
    ```
 
 5. Install Android platform tools so `adb` is available to the runner account.
-6. Install Unity 6000.5.2f1 and its Android Build Support module.
+6. Install Unity 6000.6.11f1 and its Android Build Support module.
 7. Configure USB permissions for the LG G6.
 8. Connect the phone and approve its ADB authorization prompt.
 9. Verify from the runner account:

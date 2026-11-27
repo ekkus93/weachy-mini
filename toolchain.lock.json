@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-08-05T12:00:00Z",
+  "updated_utc": "2026-11-27T05:00:00Z",
   "unity": {
-    "editor_version": "6000.5.2f1",
-    "release_line": "Unity 6.5 Update",
+    "editor_version": "6000.6.11f1",
+    "release_line": "Unity 6.6 Update",
     "scripting_backend": "IL2CPP",
     "architectures": ["ARM64"],
     "graphics_apis": ["Vulkan", "OpenGLES3"]

@@ -32,7 +32,7 @@ jobs:
         uses: game-ci/unity-test-runner@v4
         with:
           projectPath: .
-          unityVersion: 6000.5.2f1
+          unityVersion: 6000.6.11f1
           testMode: all
 
       - name: Upload Unity test results
@@ -78,7 +78,7 @@ jobs:
         uses: game-ci/unity-builder@v4
         with:
           projectPath: .
-          unityVersion: 6000.5.2f1
+          unityVersion: 6000.6.11f1
           targetPlatform: Android
           buildMethod: ${{ matrix.build_method }}
 

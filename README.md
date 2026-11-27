@@ -8,7 +8,7 @@ The project is in release-hardening. Several core physical-device gates now exis
 
 ## Platform target
 
-- Unity 6000.5.2f1
+- Unity 6000.6.11f1
 - Android ARM64 (`arm64-v8a`)
 - IL2CPP for release builds
 - Vulkan preferred; OpenGL ES 3 is a later validated fallback

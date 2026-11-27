@@ -36,7 +36,7 @@ def record(label: str) -> dict:
             "toolchain_verified": True,
         },
         "toolchain_versions": {
-            "unity_editor": "6000.5.2f1",
+            "unity_editor": "6000.6.11f1",
             "jdk": "17",
             "android_sdk": "37.0",
             "android_ndk": "28.2.13676358",

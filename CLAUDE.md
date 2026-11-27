@@ -14,7 +14,7 @@ Authoritative docs: `docs/REACHY_MINI_ANDROID_DIGITAL_TWIN_SPEC.md` (spec), `doc
 - `./scripts/ci.sh` (or `./scripts/ci.sh all`) — full local CI: static checks + native build/ctest + `dotnet` managed tests. **Use this as the default check before considering work done** — the local environment has the required toolchains.
 - `./scripts/build_native.sh` — native desktop build + ctest. `REACHY_ENABLE_SANITIZERS=ON ./scripts/build_native.sh` for an ASan/UBSan build.
 - `python3 scripts/verify_toolchain.py [--manifest-only]` — checks installed toolchain versions against `toolchain.lock.json`.
-- `./scripts/build_unity_android.sh {development|release|device-feasibility}` — requires `UNITY_EDITOR` set to the pinned Unity executable (`toolchain.lock.json` → `unity.editor_version`, currently `6000.5.2f1`).
+- `./scripts/build_unity_android.sh {development|release|device-feasibility}` — requires `UNITY_EDITOR` set to the pinned Unity executable (`toolchain.lock.json` → `unity.editor_version`, currently `6000.6.11f1`).
 - `ANDROID_NDK_HOME=... MUJOCO_SOURCE_DIR=... ./scripts/build_mujoco_android.sh` — MuJoCo Android cross-compile.
 - `REACHY_ANDROID_SERIAL=<serial> ./scripts/run_mujoco_probe_android.sh` — perf probe on the physical test phone.
 - Android plugin: the Gradle wrapper JAR is **not committed**. First run `cd android-plugin && gradle wrapper --gradle-version 9.5.0 --distribution-type bin`, then `./gradlew lint test`.
@@ -37,6 +37,6 @@ Authoritative docs: `docs/REACHY_MINI_ANDROID_DIGITAL_TWIN_SPEC.md` (spec), `doc
 - Never commit: API keys/tokens, local SDK paths, `local.properties`, model binaries (GGUF/safetensors/ONNX/TFLite), raw camera frames/mic recordings/transcripts/diagnostics, raw calibration captures, or IDE/build caches (Unity `Library`, Gradle, CMake) — see `docs/ASSET_POLICY.md`.
 - MuJoCo and Reachy-Mini sources are pinned via `third_party/*-source.lock.json`, not vendored — a missing/mismatched pin must fail visibly, never fall back silently.
 - Git LFS is configured for `*.gguf, *.safetensors, *.onnx, *.tflite, *.parquet` but only for approved fixtures recorded in `third_party/inventory.json`.
-- Android target is ARM64/IL2CPP only (no x86_64 in Unity 6000.5); min SDK 31 is explicitly provisional pending a device-compatibility spike. A separate API 26 floor applies only to the physical LG G6 test phone (`REACHY_ANDROID_SERIAL`), not the real app minimum.
+- Android target is ARM64/IL2CPP only (x86_64 is rejected by `scripts/verify_toolchain.py`); min SDK 31 is explicitly provisional pending a device-compatibility spike. A separate API 26 floor applies only to the physical LG G6 test phone (`REACHY_ANDROID_SERIAL`), not the real app minimum.
 - CI's physical-device jobs run on a self-hosted runner (label `weachy-mini-android-device`, nicknamed "kawa") since GitHub-hosted runners can't reach a USB phone.
 - Prefer small, verified fixes pushed directly to `master` over waiting on review; don't poll/monitor GitHub Actions unless explicitly asked; never add silent fallback behavior to force an acceptance gate to pass.
