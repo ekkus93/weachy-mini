@@ -133,3 +133,6 @@ InitTestScene*.unity*
 # Managed .NET generated output
 **/bin/
 **/obj/
+
+# Local scratch directory for build logs and temporary files
+/tmp/
