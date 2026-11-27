@@ -123,9 +123,18 @@ export UNITY_EDITOR=/home/phil/Unity/Hub/Editor/6000.6.11f1/Editor/Unity
 ./scripts/build_unity_android.sh release
 ```
 
-The `device-feasibility` command produces an ARM64 APK at the RMA-184 core supported API-26 floor. The normal development APK and release AAB retain the provisional API-31 build floor in `toolchain.lock.json`; API 31 is also the minimum for the full explicit on-device ASR experience. All Android builds use IL2CPP and ARM64; no Android x86_64 player target exists in Unity 6000.5.
+The `device-feasibility` command produces an ARM64 APK at the RMA-184 core supported API-26 floor. The normal development APK and release AAB retain the provisional API-31 build floor in `toolchain.lock.json`; API 31 is also the minimum for the full explicit on-device ASR experience. All Android builds use IL2CPP and ARM64; `scripts/verify_toolchain.py` rejects any other architecture, including x86_64.
 
 The scaffold intentionally fails if no scene is configured rather than silently generating or selecting one.
+
+### Android SDK packages Unity 6000.6.11f1 needs
+
+`build_unity_android.sh` builds against the external SDK in `ANDROID_SDK_ROOT`, not the copy bundled with the editor. Besides the pinned packages in `toolchain.lock.json`, Unity's own prerequisite check needs two things there:
+
+- **CMake 3.22.1**, next to the pinned 3.31.6. The 3.31.6 pin covers the MuJoCo and llama.cpp native builds; Unity's Gradle build asks for 3.22.1 and stops with `Missing CMake 3.22.1` without it. Install it with `sdkmanager --install "cmake;3.22.1"`.
+- **Command-line Tools 21.0 as `cmdline-tools/latest`**. Unity runs `cmdline-tools/latest/bin/sdkmanager` and parses its package listing. From 23.0 on, `sdkmanager` is the new Android CLI and prints a different listing format, so Unity reads the installed Platform-Tools as version `0.0` and fails with `Failed to update Android SDK`. Use the 21.0 tools (the version the editor's Android module ships) in `cmdline-tools/latest`.
+
+The script also requires the OpenJDK bundled with Unity's Android Build Support module, and exits with `Unity OpenJDK was not found` without it. Tick both Android Build Support and its OpenJDK sub-item when adding the module in Unity Hub.
 
 ## Run the MuJoCo feasibility probe on a phone
 
