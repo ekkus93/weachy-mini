@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using ReachyMini.Behavior;
 using ReachyMini.LocalModels;
 using ReachyMini.Providers;
+using UnityEngine;
 
 namespace ReachyMini.AppState
 {
@@ -177,6 +178,12 @@ namespace ReachyMini.AppState
                     .ConfigureAwait(true);
                 if (governed.Status != LocalLlmGovernedGenerationStatus.ProviderCompleted)
                 {
+                    // The governed detail describes resource admission, model
+                    // load or monitoring state only; it never carries the
+                    // prompt, transcript or model output, so it is safe to log.
+                    Debug.LogWarning(
+                        "ReachyConversationTurnOrchestrator: local LLM turn failed closed (" +
+                        governed.Status + "): " + governed.Detail);
                     return LlmTurnResult.Failure(
                         "llm-local-governed-failure-" +
                             governed.Status.ToString().ToLowerInvariant(),
