@@ -14,6 +14,9 @@
 /Assets/Generated/
 /Assets/StreamingAssets/models/
 /Assets/StreamingAssets/reachy-import/
+# Native libraries staged by scripts/stage_reachy_unity_android_runtime.sh
+/Assets/Plugins/Android/libs/
+/Assets/Plugins/Android/libs.meta
 
 # Unity generated project files
 *.csproj
@@ -65,6 +68,10 @@ compile_commands.json
 **/.gradle/
 **/build/
 android-plugin/local.properties
+# Generated Gradle wrapper; only gradle-wrapper.properties is committed
+android-plugin/gradlew
+android-plugin/gradlew.bat
+android-plugin/gradle/wrapper/gradle-wrapper.jar
 .externalNativeBuild/
 .cxx/
 *.apk
